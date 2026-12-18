@@ -52,11 +52,11 @@ b{color:var(--fox);font-weight:600}
 <tr><td>Chamar</td><td><kbd>F</kbd></td><td><kbd>J</kbd></td><td>LB / RB</td></tr>
 <tr><td>Pausa</td><td><kbd>Esc</kbd> <kbd>P</kbd></td><td><kbd>⌫</kbd></td><td>Start</td></tr>
 </table>
-<p class="note">Para entrar no jogo, cada jogador prime Saltar. Os escuteiros sem jogador são controlados pelo computador e seguem a patrulha.</p>
+<p class="note">Para entrar no jogo, cada jogador prime Saltar. Os escoteiros sem jogador são controlados pelo computador e seguem a patrulha.</p>
 </section>
 <section><h2>A patrulha</h2>
 <ul id="roster"></ul>
-<p class="note">Nas tarefas, repete a sequência de setas que aparece por cima do escuteiro. Também podes chamar (F) o especialista para que a faça por ti, mas demora mais.</p>
+<p class="note">Nas tarefas, repete a sequência de setas que aparece por cima do escoteiro. Também podes chamar (F) o especialista para que a faça por ti, mas demora mais.</p>
 </section>
 <section><h2>Desafios e adversários</h2>
 <ul>
@@ -65,7 +65,7 @@ b{color:var(--fox);font-weight:600}
 <li><b>Rocha</b>: usa o bordão como alavanca.</li>
 <li><b>Javali</b>: agacha-te e fica quieto até ele passar.</li>
 <li><b>Caminheiro ferido</b>: põe-lhe uma ligadura e ele abre o portão.</li>
-<li><b>Tronco</b>: precisa de 3 escuteiros a empurrar ao mesmo tempo.</li>
+<li><b>Tronco</b>: precisa de 3 escoteiros a empurrar ao mesmo tempo.</li>
 <li><b>Tempestade</b>: monta o abrigo e espera que passe.</li>
 <li><b>Monstros de lixo</b>: salta-lhes em cima para os reciclar.</li>
 </ul></section>
@@ -151,12 +151,12 @@ function buildLevel(){
  const CP=tx=>cps.push({tx,on:false});
  // --- start meadow
  ground(0,42);rect(0,0,0,16,'#');
- S(3,'Bem-vindos, Patrulha Raposa! Andem com A/D e saltem com ESPAÇO. Os escuteiros sem jogador seguem-vos.');
+ S(3,'Bem-vindos, Patrulha Raposa! Andem com A/D e saltem com ESPAÇO. Os escoteiros sem jogador seguem-vos.');
  rect(9,10,12,10,'=');B(10.5,9);
  S(15,'Monstros de lixo! Salta-lhes em cima para os reciclar. Se lhes tocares de lado, perdes ânimo.');
  T(19);rect(22,11,27,12,'#');B(24.5,9);T(30);
  rect(31,9,33,9,'=');B(32,7.5);
- S(37,'O rio é largo demais! Só o Sub-guia sabe fazer a ponte de cordas. Q troca de escuteiro, E faz a tarefa.');
+ S(37,'O rio é largo demais! Só o Sub-guia sabe fazer a ponte de cordas. Q troca de escoteiro, E faz a tarefa.');
  C('knot',41);
  // --- river (knots)
  rect(43,14,51,16,'~');rect(43,13,51,13,'r');B(47,10);
@@ -183,7 +183,7 @@ function buildLevel(){
  rect(151,14,153,16,'~');
  ground(154,186);
  // --- log (coop)
- S(156,'Um tronco enorme! São precisos pelo menos 3 escuteiros a empurrar (E) ao mesmo tempo.');
+ S(156,'Um tronco enorme! São precisos pelo menos 3 escoteiros a empurrar (E) ao mesmo tempo.');
  C('coop',159);rect(161,7,163,12,'l');
  CP(166);
  // --- storm (tent)
@@ -222,7 +222,7 @@ function ftext(x,y,text,col='#fff'){parts.push({x,y,vx:0,vy:-50,life:1.2,max:1.2
 const cx=s=>s.x+s.w/2;
 const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 
-function switchScout(p){const n=scouts.length;for(let k=1;k<n;k++){const s=scouts[(p.scout.i+k)%n];if(!s.ctl){p.scout.ctl=null;p.scout.mini=null;p.scout.pushing=false;s.ctl=p;s.task=null;s.working=false;p.scout=s;SFX.ok();toast(`${p.label} controla agora ${s.def.name} (${SKILL[s.def.skill].n}).`);return}}toast('Todos os escuteiros já têm jogador!')}
+function switchScout(p){const n=scouts.length;for(let k=1;k<n;k++){const s=scouts[(p.scout.i+k)%n];if(!s.ctl){p.scout.ctl=null;p.scout.mini=null;p.scout.pushing=false;s.ctl=p;s.task=null;s.working=false;p.scout=s;SFX.ok();toast(`${p.label} controla agora ${s.def.name} (${SKILL[s.def.skill].n}).`);return}}toast('Todos os escoteiros já têm jogador!')}
 function nearCh(s,r=56){for(const c of L.ch)if(!c.done&&Math.abs(cx(s)-c.x)<r&&Math.abs(s.y+s.h-c.y)<50)return c;return null}
 function callHelp(s){let best=null,bd=560;for(const c of L.ch){if(c.done||c.type==='coop')continue;const d=Math.abs(c.x-cx(s));if(d<bd){bd=d;best=c}}
  if(!best){toast('Não há nenhuma tarefa por perto.');return}
